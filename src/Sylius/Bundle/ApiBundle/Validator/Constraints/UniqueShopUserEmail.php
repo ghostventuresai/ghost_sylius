@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class UniqueShopUserEmail extends Constraint
 {
+    public const EMAIL_NOT_UNIQUE_ERROR = 'EMAIL_ALREADY_EXISTS';
+
     public string $message = 'sylius.user.email.unique';
 
     public function validatedBy(): string

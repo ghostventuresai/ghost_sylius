@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class OrderItemAvailability extends Constraint
 {
+    public const INSUFFICIENT_STOCK_ERROR = 'INSUFFICIENT_STOCK';
+
     public string $message = 'sylius.product_variant.product_variant_with_name_not_sufficient';
 
     public function validatedBy(): string

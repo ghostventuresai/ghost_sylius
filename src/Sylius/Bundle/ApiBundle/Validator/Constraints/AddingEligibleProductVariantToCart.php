@@ -18,6 +18,12 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class AddingEligibleProductVariantToCart extends Constraint
 {
+    public const PRODUCT_NOT_EXIST_ERROR = 'PRODUCT_NOT_FOUND';
+
+    public const PRODUCT_VARIANT_NOT_EXIST_ERROR = 'PRODUCT_VARIANT_NOT_FOUND';
+
+    public const PRODUCT_VARIANT_NOT_SUFFICIENT_ERROR = 'INSUFFICIENT_STOCK';
+
     public string $productNotExistMessage = 'sylius.product.not_exist';
 
     public string $productVariantNotExistMessage = 'sylius.product_variant.not_exist';

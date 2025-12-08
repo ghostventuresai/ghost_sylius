@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class ShopUserVerificationTokenEligibility extends Constraint
 {
+    public const VERIFICATION_TOKEN_INVALID_ERROR = 'VERIFICATION_TOKEN_INVALID';
+
     public string $message = 'sylius.account.invalid_verification_token';
 
     public function validatedBy(): string

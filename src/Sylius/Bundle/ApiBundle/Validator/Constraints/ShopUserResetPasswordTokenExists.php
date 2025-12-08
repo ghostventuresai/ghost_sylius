@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class ShopUserResetPasswordTokenExists extends Constraint
 {
+    public const TOKEN_INVALID_ERROR = 'PASSWORD_RESET_TOKEN_INVALID';
+
     public string $message = 'sylius.reset_password.invalid_token';
 
     public function validatedBy(): string

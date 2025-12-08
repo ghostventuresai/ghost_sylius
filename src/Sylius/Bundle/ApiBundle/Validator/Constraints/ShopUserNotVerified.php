@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class ShopUserNotVerified extends Constraint
 {
+    public const USER_ALREADY_VERIFIED_ERROR = 'USER_ALREADY_VERIFIED';
+
     public string $message = 'sylius.account.is_verified';
 
     public function validatedBy(): string

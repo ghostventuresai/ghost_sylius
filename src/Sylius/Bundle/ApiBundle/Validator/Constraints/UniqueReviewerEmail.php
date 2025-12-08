@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class UniqueReviewerEmail extends Constraint
 {
+    public const REVIEWER_ALREADY_EXISTS_ERROR = 'REVIEWER_ALREADY_EXISTS';
+
     public string $message = 'sylius.review.author.already_exists';
 
     public function validatedBy(): string

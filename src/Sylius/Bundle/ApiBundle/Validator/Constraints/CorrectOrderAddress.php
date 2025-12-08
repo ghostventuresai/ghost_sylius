@@ -18,6 +18,10 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class CorrectOrderAddress extends Constraint
 {
+    public const COUNTRY_NOT_EXIST_ERROR = 'COUNTRY_NOT_FOUND';
+
+    public const ADDRESS_WITHOUT_COUNTRY_ERROR = 'ADDRESS_WITHOUT_COUNTRY';
+
     public string $countryCodeNotExistMessage = 'sylius.country.not_exist';
 
     public string $addressWithoutCountryCodeCanNotExistMessage = 'sylius.address.without_country';

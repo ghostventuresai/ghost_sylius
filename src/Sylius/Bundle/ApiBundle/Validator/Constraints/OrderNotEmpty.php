@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class OrderNotEmpty extends Constraint
 {
+    public const ORDER_EMPTY_ERROR = 'ORDER_EMPTY';
+
     public string $message = 'sylius.order.not_empty';
 
     public function validatedBy(): string

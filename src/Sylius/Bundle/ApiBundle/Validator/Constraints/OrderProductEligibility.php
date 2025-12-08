@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class OrderProductEligibility extends Constraint
 {
+    public const PRODUCT_NOT_ELIGIBLE_ERROR = 'PRODUCT_NOT_ELIGIBLE';
+
     public string $message = 'sylius.order.product_eligibility';
 
     public function validatedBy(): string

@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class PromotionCouponEligibility extends Constraint
 {
+    public const COUPON_INVALID_ERROR = 'COUPON_INVALID';
+
     /** @var string */
     public $message = 'sylius.promotion_coupon.is_invalid';
 

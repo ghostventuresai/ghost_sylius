@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class SingleValueForProductVariantOption extends Constraint
 {
+    public const MULTIPLE_VALUES_FOR_OPTION_ERROR = 'MULTIPLE_VALUES_FOR_OPTION';
+
     public string $message = 'sylius.product_variant.option_values.single_value';
 
     public function validatedBy(): string
