@@ -18,7 +18,13 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class ProductVariantCombination extends Constraint
 {
-    public string $message = 'sylius.product_variant.combination';
+    public function __construct(
+        public string $message = 'sylius.product_variant.combination',
+        ?array $groups = null,
+        mixed $payload = null,
+    ) {
+        parent::__construct(groups: $groups, payload: $payload);
+    }
 
     public function validatedBy(): string
     {
