@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CommandHandler\Shop\Account;
 
-use InvalidArgumentException;
 use Sylius\Bundle\CoreBundle\Command\Shop\Account\SendAccountRegistrationEmail;
 use Sylius\Bundle\CoreBundle\Command\Shop\Account\VerifyShopUser;
 use Sylius\Component\Core\Model\ShopUserInterface;
@@ -39,7 +38,7 @@ final readonly class VerifyShopUserHandler
         /** @var ShopUserInterface|null $user */
         $user = $this->shopUserRepository->findOneBy(['emailVerificationToken' => $command->token]);
         if (null === $user) {
-            throw new InvalidArgumentException(
+            throw new \InvalidArgumentException(
                 sprintf('There is no shop user with %s email verification token', $command->token),
             );
         }
