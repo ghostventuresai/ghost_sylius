@@ -49,7 +49,7 @@ final readonly class VerifyShopUserAction
         $user = $this->userRepository->findOneBy(['emailVerificationToken' => $token]);
 
         if (null === $user) {
-            $this->addErrorNotification();
+            FlashBagProvider::getFlashBag($this->requestStack)->add('error', 'sylius.user.verify_email_by_invalid_token');
 
             return new RedirectResponse($this->router->generate($redirect));
         }
@@ -60,18 +60,8 @@ final readonly class VerifyShopUserAction
             $token,
         ));
 
-        $this->addSuccessNotification();
+        FlashBagProvider::getFlashBag($this->requestStack)->add('success', 'sylius.user.verify_email');
 
         return new RedirectResponse($this->router->generate($redirect));
-    }
-
-    private function addSuccessNotification(): void
-    {
-        FlashBagProvider::getFlashBag($this->requestStack)->add('success', 'sylius.user.verify_email');
-    }
-
-    private function addErrorNotification(): void
-    {
-        FlashBagProvider::getFlashBag($this->requestStack)->add('error', 'sylius.user.verify_email_by_invalid_token');
     }
 }
