@@ -36,7 +36,9 @@ final class ChannelCodeCollection extends Constraint
     public bool $validateAgainstAllChannels = false;
 
     /**
+     * @param array<string, mixed>|null $options
      * @param array<Constraint>|null $constraints
+     * @param array<string>|null $groups
      */
     public function __construct(
         ?array $options = null,

@@ -20,6 +20,10 @@ final class UniqueSimpleProductCode extends Constraint
 {
     public string $message = 'sylius.simple_product.code.unique';
 
+    /**
+     * @param array<string, mixed>|null $options
+     * @param array<string>|null $groups
+     */
     public function __construct(
         ?array $options = null,
         ?string $message = null,
