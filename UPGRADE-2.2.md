@@ -58,3 +58,4 @@ SYLIUS_TELEMETRY_SALT=your-custom-salt
 1. The `TranslationLocaleProvider` now ensures that the default locale (configured as `locale` in `config/parameters.yaml`)
    is always placed at the beginning of the returned locales array.  
    Other locales remain in the same order as returned by the repository.
+

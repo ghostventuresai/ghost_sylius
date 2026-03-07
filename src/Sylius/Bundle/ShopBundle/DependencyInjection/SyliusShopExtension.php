@@ -21,7 +21,7 @@ use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
-use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
+use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpFoundation\RequestMatcher\PathRequestMatcher;
 use Symfony\Component\HttpKernel\DependencyInjection\Extension;
@@ -31,20 +31,22 @@ final class SyliusShopExtension extends Extension implements PrependExtensionInt
     public function load(array $configs, ContainerBuilder $container): void
     {
         $config = $this->processConfiguration($this->getConfiguration([], $container), $configs);
-        $loader = new XmlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
+        $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
 
         $this->configureOrderPay($config['order_pay'], $container);
 
-        $loader->load('services.xml');
-        $loader->load(sprintf('services/integrations/locale/%s.xml', $config['locale_switcher']));
+        $loader->load('services.php');
+        $loader->load(sprintf('services/integrations/locale/%s.php', $config['locale_switcher']));
         $container->setAlias(LocaleSwitcherInterface::class, 'sylius_shop.locale_switcher');
 
         if ($container->hasParameter('kernel.bundles')) {
             $bundles = $container->getParameter('kernel.bundles');
             if (array_key_exists('SyliusAdminBundle', $bundles)) {
-                $loader->load('services/integrations/sylius_admin.xml');
+                $loader->load('services/integrations/sylius_admin.php');
             }
         }
+
+        $container->setParameter('sylius_shop.locale_regex', $config['locale_regex']);
 
         $container->setParameter('sylius_shop.firewall_context_name', $config['firewall_context_name']);
         $container->setParameter(
@@ -57,6 +59,7 @@ final class SyliusShopExtension extends Extension implements PrependExtensionInt
 
     public function prepend(ContainerBuilder $container): void
     {
+        $this->prependResourceMapping($container);
         $this->prependSyliusThemeBundle($container);
     }
 
@@ -74,6 +77,7 @@ final class SyliusShopExtension extends Extension implements PrependExtensionInt
                 new Reference('sylius.router.checkout_state'),
                 new Definition(PathRequestMatcher::class, [$config['pattern']]),
                 new Reference('sylius_abstraction.state_machine'),
+                new Reference('sylius.resource_metadata_operation.initiator.http_operation'),
             ],
         );
         $checkoutResolverDefinition->addTag('kernel.event_subscriber');
@@ -138,5 +142,15 @@ final class SyliusShopExtension extends Extension implements PrependExtensionInt
         $container->setParameter('sylius_shop.order_pay.final_route_parameters', $config['final_route_parameters']);
         $container->setParameter('sylius_shop.order_pay.retry_route', $config['retry_route']);
         $container->setParameter('sylius_shop.order_pay.retry_route_parameters', $config['retry_route_parameters']);
+    }
+
+    private function prependResourceMapping(ContainerBuilder $container): void
+    {
+        /** @var array<string, array<string, string>> $metadata */
+        $metadata = $container->getParameter('kernel.bundles_metadata');
+
+        $path = $metadata['SyliusShopBundle']['path'] . '/Resources/config/app/sylius/resources';
+
+        $container->prependExtensionConfig('sylius_resource', ['mapping' => ['imports' => [$path]]]);
     }
 }
