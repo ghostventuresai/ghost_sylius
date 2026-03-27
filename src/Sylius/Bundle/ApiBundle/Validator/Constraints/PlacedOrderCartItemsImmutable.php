@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class PlacedOrderCartItemsImmutable extends Constraint
 {
+    public const CART_ITEMS_IMMUTABLE_ERROR = 'CART_ITEMS_IMMUTABLE';
+
     public string $message = 'sylius.order.cart_items_immutable';
 
     public function validatedBy(): string

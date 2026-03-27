@@ -42,10 +42,12 @@ final class OrderPaymentMethodEligibilityValidator extends ConstraintValidator
         /** @var PaymentInterface $payment */
         foreach ($order->getPayments() as $payment) {
             if (!$payment->getMethod()->isEnabled()) {
-                $this->context->addViolation(
-                    $constraint->message,
-                    ['%paymentMethodName%' => $payment->getMethod()->getName()],
-                );
+                $this->context
+                    ->buildViolation($constraint->message)
+                    ->setParameter('%paymentMethodName%', $payment->getMethod()->getName())
+                    ->setCode(OrderPaymentMethodEligibility::PAYMENT_METHOD_NOT_ELIGIBLE_ERROR)
+                    ->addViolation()
+                ;
             }
         }
     }

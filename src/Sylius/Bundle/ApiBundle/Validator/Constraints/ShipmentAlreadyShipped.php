@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class ShipmentAlreadyShipped extends Constraint
 {
+    public const SHIPMENT_ALREADY_SHIPPED_ERROR = 'SHIPMENT_ALREADY_SHIPPED';
+
     public string $message = 'sylius.shipment.shipped';
 
     public function validatedBy(): string

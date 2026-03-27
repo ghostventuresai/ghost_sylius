@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 class CheckoutCompletion extends Constraint
 {
+    public const INVALID_STATE_TRANSITION_ERROR = 'INVALID_STATE_TRANSITION';
+
     public string $message = 'sylius.order.invalid_state_transition';
 
     public function validatedBy(): string

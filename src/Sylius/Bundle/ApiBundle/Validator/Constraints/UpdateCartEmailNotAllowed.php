@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class UpdateCartEmailNotAllowed extends Constraint
 {
+    public const EMAIL_NOT_CHANGEABLE_ERROR = 'EMAIL_NOT_CHANGEABLE';
+
     public string $message = 'sylius.checkout.email.not_changeable';
 
     public function validatedBy(): string

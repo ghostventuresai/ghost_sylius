@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class CorrectChangeShopUserConfirmPassword extends Constraint
 {
+    public const PASSWORD_MISMATCH_ERROR = 'PASSWORD_MISMATCH';
+
     /** @var string */
     public $message = 'sylius.user.plainPassword.mismatch';
 

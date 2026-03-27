@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class AdminResetPasswordTokenNonExpired extends Constraint
 {
+    public const TOKEN_EXPIRED_ERROR = 'PASSWORD_RESET_TOKEN_EXPIRED';
+
     public string $message = 'sylius.admin.expired_password_reset_token';
 
     public function validatedBy(): string

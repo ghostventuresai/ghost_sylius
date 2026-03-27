@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class OrderAddressRequirement extends Constraint
 {
+    public const ADDRESS_REQUIRED_ERROR = 'ADDRESS_REQUIRED';
+
     public string $message = 'sylius.order.address_requirement';
 
     public function validatedBy(): string

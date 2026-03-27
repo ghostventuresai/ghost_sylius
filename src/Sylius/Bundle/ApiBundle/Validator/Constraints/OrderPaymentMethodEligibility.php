@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute]
 final class OrderPaymentMethodEligibility extends Constraint
 {
+    public const PAYMENT_METHOD_NOT_ELIGIBLE_ERROR = 'PAYMENT_METHOD_NOT_ELIGIBLE';
+
     public string $message = 'sylius.order.payment_method_eligibility';
 
     public function validatedBy(): string
