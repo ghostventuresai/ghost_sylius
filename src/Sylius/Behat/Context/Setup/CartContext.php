@@ -15,7 +15,6 @@ namespace Sylius\Behat\Context\Setup;
 
 use Behat\Behat\Context\Context;
 use Behat\Step\Given;
-use Doctrine\Persistence\ObjectManager;
 use Sylius\Behat\Context\Setup\Checkout\AddressContext;
 use Sylius\Behat\Context\Setup\Checkout\PaymentContext;
 use Sylius\Behat\Context\Setup\Checkout\ShippingContext;
@@ -25,7 +24,6 @@ use Sylius\Bundle\ApiBundle\Command\Cart\ChangeItemQuantityInCart;
 use Sylius\Bundle\ApiBundle\Command\Cart\PickupCart;
 use Sylius\Bundle\ApiBundle\Command\Cart\RemoveItemFromCart;
 use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
-use Sylius\Bundle\CoreBundle\Resolver\CustomerResolverInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderInterface;
@@ -58,8 +56,6 @@ final readonly class CartContext implements Context
         private ShippingContext $shippingContext,
         private PaymentContext $paymentContext,
         private string $guestCartTokenFilePath,
-        private ?CustomerResolverInterface $customerResolver = null,
-        private ?ObjectManager $orderManager = null,
         private ?TokenStorageInterface $tokenStorage = null,
     ) {
     }
@@ -80,16 +76,6 @@ final readonly class CartContext implements Context
     public function iAddedGivenQuantityOfProductsToTheCart(int $quantity, ProductInterface $product, ?string $tokenValue): void
     {
         $this->addProductToCart($product, $tokenValue, $quantity);
-    }
-
-    #[Given('/^the visitor has specified the email "([^"]+)" for the (cart)$/')]
-    public function theVisitorHasSpecifiedTheEmailForTheCart(string $email, ?string $tokenValue): void
-    {
-        /** @var OrderInterface $cart */
-        $cart = $this->sharedStorage->get('order');
-        $cart->setCustomer($this->customerResolver->resolve($email));
-
-        $this->orderManager->flush();
     }
 
     #[Given('I proceeded through the checkout process')]
