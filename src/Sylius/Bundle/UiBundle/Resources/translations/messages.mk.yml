@@ -55,4 +55,6 @@ sylius:
         type: 'Вид'
         username: 'Корисничко име'
         value: 'Вредност'
+        resend_verification_email: 'Повторно испрати верификациски е-маил'
+        resend_verification_email_info: 'Внесете ја вашата е-маил адреса и ние ќе ви ја испратиме повторно верификациската врска.'
         zone: 'Зона'

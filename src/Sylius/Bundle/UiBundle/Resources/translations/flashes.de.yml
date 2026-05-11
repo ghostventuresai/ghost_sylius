@@ -28,3 +28,5 @@ sylius:
         update_rules: 'Einige Regeln der Werbeaktion mit dem Code %codes% wurden aktualisiert.'
     taxon:
         menu_taxon_delete: 'Sie können keine Produktklassifikation eines Kanals löschen.'
+    user:
+        verification_email_sent: 'Falls die eingegebene E-Mail-Adresse mit einem Konto verknüpft ist, wurde eine Bestätigungs-E-Mail gesendet.'
