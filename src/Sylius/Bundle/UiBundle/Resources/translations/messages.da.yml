@@ -625,6 +625,7 @@ sylius:
         values: 'Værdier'
         variant: 'Variant'
         variant_selection_method: 'Variant udvælgelsesmetode'
+        verification_email_not_received: 'Verification email not received?'
         view_more: 'Se mere'
         void: 'Ugyldig'
         warning: 'Advarsel'

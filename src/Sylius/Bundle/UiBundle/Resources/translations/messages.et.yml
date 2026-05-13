@@ -48,4 +48,5 @@ sylius:
         title: 'Pealkiri'
         to: 'Kellele'
         type: 'Tüüp'
+        verification_email_not_received: 'Verification email not received?'
         zone: 'Piirkond'

@@ -117,6 +117,7 @@ sylius:
         total: 'Tổng cộng'
         type: 'Phân loại'
         unit_price: 'Đơn giá'
+        verification_email_not_received: 'Verification email not received?'
         warning: 'Cảnh báo'
         width: 'Chiều rộng'
         zone: 'Khu vực'

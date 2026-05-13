@@ -130,5 +130,6 @@ sylius:
         value: '數值'
         values: '數值'
         variant_selection_method: '變數選擇方法'
+        verification_email_not_received: 'Verification email not received?'
         zone: '區域'
         zones: '區域'

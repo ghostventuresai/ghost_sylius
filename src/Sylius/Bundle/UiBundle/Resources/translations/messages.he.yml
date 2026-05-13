@@ -243,6 +243,7 @@ sylius:
         usage_limit: 'מגבלת שימוש'
         username: 'שם משתמש'
         value: 'ערך'
+        verification_email_not_received: 'Verification email not received?'
         weight: 'משקל'
         welcome: 'ברוכים הבאים'
         welcome_to_our_store: 'ברוכים הבאים לחנות שלנו'

@@ -269,6 +269,7 @@ sylius:
         username: 'Кросницко име'
         users_list_of_all_users_registered_in_store: 'Корисници <small>Листа свих регистрованих корисника</small>'
         variant_selection_method: 'Метод избора варијанте производа'
+        verification_email_not_received: 'Verification email not received?'
         view_more: 'Више'
         warning: 'Упозпрење'
         welcome_to_your_space: 'Добро дошли на Вашу страницу'

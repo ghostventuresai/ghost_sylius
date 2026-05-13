@@ -243,6 +243,7 @@ sylius:
         values: 'Valors'
         variant: 'Variant'
         variant_selection_method: 'Mètode de selecció de variant'
+        verification_email_not_received: 'Verification email not received?'
         view_order: 'Veure la comanda'
         void: 'Buit'
         warning: 'Avís'

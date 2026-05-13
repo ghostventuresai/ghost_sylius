@@ -56,4 +56,5 @@ sylius:
         translations: 'Vertalings'
         type: 'Tipe'
         values: 'Waardes'
+        verification_email_not_received: 'Verification email not received?'
         zone: 'Area'

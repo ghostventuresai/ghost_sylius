@@ -245,6 +245,7 @@ sylius:
         type: 'Tyyppi'
         unknown: 'Tuntematon'
         username: 'Käyttäjänimi'
+        verification_email_not_received: 'Verification email not received?'
         void: 'Mitätön'
         zone: 'Vyöhyke'
         zones: 'Vyöhykkeet'

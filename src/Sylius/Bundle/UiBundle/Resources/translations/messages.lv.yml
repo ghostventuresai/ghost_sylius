@@ -195,3 +195,4 @@ sylius:
         youtube: 'YouTube'
         zone: 'Zona'
         zones: 'Rajoni'
+        verification_email_not_received: 'Verification email not received?'

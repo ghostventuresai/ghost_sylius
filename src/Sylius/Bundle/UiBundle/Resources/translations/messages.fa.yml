@@ -684,6 +684,7 @@ sylius:
         variant: 'ترکیب محصول'
         variant_selection_method: 'انتخاب نوع ترکیب بندی'
         variants: 'تنوع کالا'
+        verification_email_not_received: 'Verification email not received?'
         view: 'مشاهده'
         view_more: 'مشاهده بیشتر'
         view_product_details: 'مشاهده جزئيات %product%'

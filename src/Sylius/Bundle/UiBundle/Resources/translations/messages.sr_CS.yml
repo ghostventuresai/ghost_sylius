@@ -427,6 +427,7 @@ sylius:
         value: 'Vrednost'
         values: 'Vrednosti'
         variant_selection_method: 'Metod izbora varijante proizvoda'
+        verification_email_not_received: 'Verification email not received?'
         view_more: 'Više'
         void: 'Otkazano'
         warning: 'Upozorenje'

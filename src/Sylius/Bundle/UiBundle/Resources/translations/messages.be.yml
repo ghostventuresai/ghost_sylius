@@ -383,6 +383,7 @@ sylius:
         values: 'Значэнне'
         variant: 'Варыянт'
         variant_selection_method: 'Метад выбару варыянта'
+        verification_email_not_received: 'Verification email not received?'
         view_more: 'Глядзець болей'
         void: 'Пусты'
         warning: 'Папярэджанне'
