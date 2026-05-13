@@ -9,19 +9,19 @@ Feature: Resending a verification email
         And there is a user "shop@example.com" identified by "sylius"
         And this user is not verified
 
-    @ui @email
+    @api @ui @email
     Scenario: Resending a verification email to an existing unverified account
         When I resend the verification email to "shop@example.com"
         Then I should be notified that the verification email has been sent to the provided address
         And a verification email should have been sent to "shop@example.com"
 
-    @ui @email
+    @api @ui @email
     Scenario: Not revealing whether an account exists when the email is not registered
         When I resend the verification email to "does-not-exist@example.com"
         Then I should be notified that the verification email has been sent to the provided address
         But "does-not-exist@example.com" should receive no emails
 
-    @ui @email
+    @api @ui @email
     Scenario: Not sending a verification email to an already verified account
         Given the account of "shop@example.com" has been verified
         When I resend the verification email to "shop@example.com"
