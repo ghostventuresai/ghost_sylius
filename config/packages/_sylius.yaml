@@ -62,6 +62,7 @@ sylius_core:
                 shop_register: false
                 shop_reset_password: false
                 shop_request_password_reset_token: false
+                shop_request_verification_token: false
 
 sylius_api:
     enabled: true
