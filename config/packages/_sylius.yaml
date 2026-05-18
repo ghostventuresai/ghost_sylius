@@ -59,10 +59,10 @@ sylius_core:
                 shop_order_thank_you: false
                 shop_product: false
                 shop_product_review: false
-                shop_request_verification_token: false
                 shop_register: false
                 shop_reset_password: false
                 shop_request_password_reset_token: false
+                shop_request_verification_token: false
 
 sylius_api:
     enabled: true
