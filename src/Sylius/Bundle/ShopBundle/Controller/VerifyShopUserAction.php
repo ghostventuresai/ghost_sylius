@@ -55,9 +55,9 @@ final readonly class VerifyShopUserAction
         }
 
         $this->messageBus->dispatch(new VerifyShopUser(
+            $token,
             $this->channelContext->getChannel()->getCode(),
             $this->localeContext->getLocaleCode(),
-            $token,
         ));
 
         FlashBagProvider::getFlashBag($this->requestStack)->add('success', 'sylius.user.verify_email');
