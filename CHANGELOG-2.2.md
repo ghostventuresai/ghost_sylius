@@ -1,5 +1,11 @@
 # CHANGELOG FOR `2.2.X`
 
+## v2.2.6 (2026-06-01)
+
+#### Details
+
+- [#19033](https://github.com/Sylius/Sylius/pull/19033) [BUGFIX] Filter out disabled products from GET /shop/products/{code} endpoint ([@TheMilek](https://github.com/TheMilek))
+
 ## v2.2.5 (2026-04-10)
 
 #### Details
