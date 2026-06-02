@@ -1,0 +1,6 @@
+{% if sylius.channel.accountVerificationRequired %}
+<div class="mt-3 text-center">
+    {{ 'sylius.ui.verification_email_not_received'|trans }}<br />
+    <a href="{{ path('sylius_shop_resend_verification_email') }}">{{ 'sylius.ui.resend_verification_email'|trans }}</a>
+</div>
+{% endif %}

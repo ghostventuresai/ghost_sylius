@@ -23,6 +23,7 @@ use Sylius\Behat\Page\Shop\Account\LoginPageInterface;
 use Sylius\Behat\Page\Shop\Account\ProfileUpdatePageInterface;
 use Sylius\Behat\Page\Shop\Account\RegisterPageInterface;
 use Sylius\Behat\Page\Shop\Account\RegisterThankYouPageInterface;
+use Sylius\Behat\Page\Shop\Account\ResendVerificationEmailPageInterface;
 use Sylius\Behat\Page\Shop\Account\VerificationPageInterface;
 use Sylius\Behat\Page\Shop\HomePageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
@@ -41,6 +42,7 @@ class RegistrationContext implements Context
         private LoginPageInterface $loginPage,
         private RegisterPageInterface $registerPage,
         private RegisterThankYouPageInterface $registerThankYouPage,
+        private ResendVerificationEmailPageInterface $resendVerificationEmailPage,
         private VerificationPageInterface $verificationPage,
         private ProfileUpdatePageInterface $profileUpdatePage,
         private RegisterElementInterface $registerElement,
@@ -289,6 +291,41 @@ class RegistrationContext implements Context
     {
         $this->notificationChecker->checkNotification(
             'An email with the verification link has been sent to your email address.',
+            NotificationType::success(),
+        );
+    }
+
+    #[When('I want to resend the verification email')]
+    public function iWantToResendVerificationEmail(): void
+    {
+        $this->resendVerificationEmailPage->open();
+    }
+
+    #[When('I specify the email for resend as :email')]
+    public function iSpecifyTheEmailForResendAs(string $email): void
+    {
+        $this->resendVerificationEmailPage->specifyEmail($email);
+    }
+
+    #[When('I resend the verification email to :email')]
+    public function iResendTheVerificationEmailTo(string $email): void
+    {
+        $this->resendVerificationEmailPage->open();
+        $this->resendVerificationEmailPage->specifyEmail($email);
+        $this->resendVerificationEmailPage->resend();
+    }
+
+    #[When('I submit the resend verification email form')]
+    public function iSubmitTheResendVerificationEmailForm(): void
+    {
+        $this->resendVerificationEmailPage->resend();
+    }
+
+    #[Then('I should be notified that the verification email has been sent to the provided address')]
+    public function iShouldBeNotifiedThatTheVerificationEmailHasBeenSentToTheProvidedAddress(): void
+    {
+        $this->notificationChecker->checkNotification(
+            'If the email address you entered is associated with an account, a verification email has been sent.',
             NotificationType::success(),
         );
     }

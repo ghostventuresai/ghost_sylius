@@ -26,6 +26,7 @@ framework:
             catalog_promotion_removal_failed:
                 dsn: '%sylius_messenger_transport_catalog_promotion_removal_failed_dsn%'
         routing:
+            'Sylius\Bundle\CoreBundle\Command\Account\ResendVerificationEmail': main
             'Sylius\Bundle\CoreBundle\CatalogPromotion\Command\ApplyCatalogPromotionsOnVariants': main
             'Sylius\Bundle\CoreBundle\CatalogPromotion\Command\DisableCatalogPromotion': main
             'Sylius\Bundle\CoreBundle\CatalogPromotion\Command\RemoveCatalogPromotion': catalog_promotion_removal
