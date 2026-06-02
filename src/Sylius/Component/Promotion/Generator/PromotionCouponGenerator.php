@@ -53,6 +53,7 @@ final class PromotionCouponGenerator implements PromotionCouponGeneratorInterfac
             $coupon->setCode($code);
             $coupon->setUsageLimit($instruction->getUsageLimit());
             $coupon->setExpiresAt($instruction->getExpiresAt());
+            $coupon->setTrackUsage($instruction->isTrackUsage());
 
             $generatedCoupons[$code] = $coupon;
 
