@@ -37,7 +37,7 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "doctrine/orm": "^2.18 || ^3.5",
         "egulias/email-validator": "^4.0",
         "sylius/mailer-bundle": "^2.1",
@@ -51,7 +51,7 @@
         "doctrine/doctrine-bundle": "^2.13",
         "hwi/oauth-bundle": "^2.2",
         "matthiasnoback/symfony-dependency-injection-test": "^6.0",
-        "phpunit/phpunit": "^11.5",
+        "phpunit/phpunit": "^12.5",
         "symfony/dependency-injection": "^6.4.1 || ^7.4",
         "symfony/mailer": "^6.4 || ^7.4",
         "symfony/security-bundle": "^6.4 || ^7.4"
