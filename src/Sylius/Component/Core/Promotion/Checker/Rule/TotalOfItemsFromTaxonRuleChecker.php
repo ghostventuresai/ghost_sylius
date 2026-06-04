@@ -15,6 +15,7 @@ namespace Sylius\Component\Core\Promotion\Checker\Rule;
 
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
+use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
 use Sylius\Component\Promotion\Exception\UnsupportedTypeException;
@@ -56,15 +57,43 @@ final class TotalOfItemsFromTaxonRuleChecker implements RuleCheckerInterface
             return false;
         }
 
+        $includeChildTaxons = $configuration['include_child_taxons'] ?? false;
         $itemsWithTaxonTotal = 0;
 
         /** @var OrderItemInterface $item */
         foreach ($subject->getItems() as $item) {
-            if ($item->getProduct()->hasTaxon($targetTaxon)) {
+            $belongs = $includeChildTaxons
+                ? $this->productBelongsToTaxonOrDescendant($item->getProduct(), $targetTaxon)
+                : $this->productBelongsToTaxon($item->getProduct(), $targetTaxon);
+            if ($belongs) {
                 $itemsWithTaxonTotal += $item->getTotal();
             }
         }
 
         return $itemsWithTaxonTotal >= $configuration['amount'];
+    }
+
+    private function productBelongsToTaxon(?ProductInterface $product, TaxonInterface $targetTaxon): bool
+    {
+        if ($product === null) {
+            return false;
+        }
+
+        return $product->getTaxons()->contains($targetTaxon);
+    }
+
+    private function productBelongsToTaxonOrDescendant(?ProductInterface $product, TaxonInterface $targetTaxon): bool
+    {
+        if ($product === null) {
+            return false;
+        }
+
+        foreach ($product->getTaxons() as $taxon) {
+            if ($taxon === $targetTaxon || $taxon->getAncestors()->contains($targetTaxon)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
